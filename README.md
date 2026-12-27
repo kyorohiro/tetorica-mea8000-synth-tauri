@@ -25,3 +25,10 @@ npm run import:release -- ../../release/tetorica_mea8000_synth_0.1.0_itch.zip --
 ```
 
 The import pins the archive and file hashes in `release.lock.json`. Dev and build verify those hashes. To keep intentional local edits under `dist/`, run `npm run record:edits`. See [the Synth guide](dist/synth-mea8000/README.md) for controls and examples.
+
+## macOS DMG notarization
+
+Run `./deploy_mac.sh` with `APPLE_PASSWORD` set in the environment to build and notarize the signed disk images.
+Use `./deploy_mac.sh --notarize-only` to process existing signed images for the configured version without rebuilding.
+DMG submission can also use a Keychain profile set via `NOTARY_PROFILE`. Valid stapled tickets skip submission.
+Stapling updates each DMG in place. Distribute only after the signature, ticket and Gatekeeper checks pass.
